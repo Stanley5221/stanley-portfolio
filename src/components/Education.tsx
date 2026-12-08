@@ -4,8 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { fadeUp, stagger } from "@/lib/animations";
 
 const education = [
-  { degree: "MSc Data Science", school: "University of Sunderland, UK", period: "Ongoing", note: "Specializing in analytics & machine learning" },
-  { degree: "BSc Information Technology", school: "University of Energy and Natural Resources, Ghana", period: "2018 – 2022", note: "" },
+  { degree: "MSc Data Science", school: "University of Sunderland, UK", period: "2026", note: "Distinction · analytics & machine learning" },
+  { degree: "BSc Information Technology", school: "University of Energy and Natural Resources, Ghana", period: "2018 – 2022", note: "Second Class Upper (2:1)" },
 ];
 
 const certs = [

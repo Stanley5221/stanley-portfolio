@@ -6,7 +6,8 @@ import { useState } from "react";
 import { fadeUp, stagger } from "@/lib/animations";
 import {
   Code, Globe, Camera, BarChart3, Map, Plane,
-  ExternalLink, Play, FileText, ImageIcon
+  ExternalLink, Play, FileText, ImageIcon,
+  Github, Wind, Utensils, Truck, HeartPulse
 } from "lucide-react";
 import type { Variants } from "framer-motion";
 
@@ -21,6 +22,7 @@ interface Project {
   liveUrl?: string;
   demoUrl?: string;
   reportUrl?: string;
+  codeUrl?: string;
 }
 
 interface Chapter {
@@ -40,11 +42,52 @@ const chapters: Chapter[] = [
     id: "uk-chapter",
     era: "2025 – Present",
     title: "The UK Chapter",
-    subtitle: "MSc Data Science — University of Sunderland",
-    story: "Now in the UK pursuing an MSc in Data Science, I'm combining everything I've learned — web development, GIS, data analytics, and business analysis — into a new chapter. This website is part of that story. I'm ready to bring my unique blend of skills to new challenges and opportunities.",
+    subtitle: "MSc Data Science, Distinction — University of Sunderland",
+    story: "I came to the UK to study Data Science and graduated with Distinction in 2026. Alongside the degree I kept building: a machine-learning system that forecasts air pollution, a website for a Sunderland restaurant, a delivery platform and a hospital management system. Now I'm looking for a full-time role where I can put data and software to work.",
     photoCaption: "Sunderland, university life, and new beginnings",
     image: "/media/3.jpg",
-    projects: [],
+    projects: [
+      {
+        name: "UK Air Quality Forecasting",
+        role: "MSc Dissertation",
+        icon: Wind,
+        image: "/media/projects/air-quality.jpg",
+        tech: ["Python", "XGBoost", "LSTM", "SHAP", "Streamlit"],
+        achievement: "80% accurate air-quality band, 24 hours ahead",
+        description: "An explainable machine-learning pipeline that forecasts PM2.5 pollution 24 hours ahead for five UK cities, using DEFRA monitoring data and weather data. I compared Random Forest, XGBoost and LSTM models (XGBoost performed best), explained the predictions with SHAP, and built a Streamlit dashboard for public health use.",
+        codeUrl: "https://github.com/Stanley5221/air-quality-uk-forecasting",
+      },
+      {
+        name: "Arigato Restaurant Website",
+        role: "Web Developer",
+        icon: Utensils,
+        image: "/media/projects/arigato.jpg",
+        tech: ["HTML", "CSS", "JavaScript", "Supabase"],
+        achievement: "Live site with booking calendar and admin area",
+        description: "The website for Arigato, a Japanese restaurant in Sunderland: menu, opening status, news and announcements, and a booking availability calendar that is updated from a secure admin dashboard.",
+        liveUrl: "https://arigato-three.vercel.app/",
+      },
+      {
+        name: "Starvia Express",
+        role: "Full-Stack Developer",
+        icon: Truck,
+        image: "/media/projects/starvia.jpg",
+        tech: ["React", "React Native", "Node.js", "PostgreSQL"],
+        achievement: "Web, mobile and admin apps with live tracking",
+        description: "A delivery and ride-hailing platform for a client in Ghana, with a customer web app, mobile apps for customers and riders, an admin dashboard and a shared API, including real-time tracking on a map.",
+        liveUrl: "https://starviaexpress.com",
+      },
+      {
+        name: "StanMed Hospital System",
+        role: "Developer",
+        icon: HeartPulse,
+        image: "/media/projects/stanmed.jpg",
+        tech: ["PHP", "MySQL", "JavaScript"],
+        achievement: "Live and used daily by a hospital in Ghana",
+        description: "A hospital management system built for Ghana and used daily by a hospital there. The front desk, nurses, doctors, lab, pharmacy and billing share one patient record, with a separate portal for each department, NHIS claims and mobile-money payments.",
+        liveUrl: "https://stanmeds.com/",
+      },
+    ],
   },
   {
     id: "building-systems",
@@ -89,7 +132,7 @@ const chapters: Chapter[] = [
         name: "Virtual Tours (Hotels)",
         role: "Business Improvement",
         icon: Camera,
-        image: "/media/4.jpg", // Hotel/VR
+        image: "/media/4.JPG", // Hotel/VR
         tech: ["Drones", "360° Cameras"],
         achievement: "50% boost in engagement & bookings",
         description: "Created immersive 360° virtual tours for Aratina and Eusbet hotels, enhancing online presence and driving direct bookings through interactive visual experiences.",
@@ -304,7 +347,7 @@ export default function Journey() {
             My <span className="text-gradient font-display italic">Journey</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Every project tells a story. Here's mine — from designing flyers in small-town Ghana to mapping 1,500 acres from the sky.
+            My newest work comes first. Tap a project to see what it does and where to find it.
           </p>
         </motion.div>
 
@@ -387,7 +430,7 @@ export default function Journey() {
       </section>
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="sm:max-w-lg bg-card border-border">
+        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto bg-card border-border">
           {selected && (
             <>
               <DialogHeader>
@@ -397,7 +440,7 @@ export default function Journey() {
                 </DialogTitle>
                 <DialogDescription>{selected.role}</DialogDescription>
               </DialogHeader>
-              <PhotoPlaceholder caption="Add project screenshot here" wide />
+              <img src={selected.image} alt={selected.name} className="w-full aspect-video object-cover rounded-xl border border-border" />
               <p className="text-sm text-muted-foreground leading-relaxed">{selected.description}</p>
               <p className="text-sm font-medium text-primary">✦ {selected.achievement}</p>
               <div className="flex flex-wrap gap-2">
@@ -406,23 +449,30 @@ export default function Journey() {
                 ))}
               </div>
               <div className="flex flex-wrap gap-2 pt-2">
-                {selected.liveUrl !== undefined && (
+                {selected.codeUrl && (
                   <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
-                    <a href={selected.liveUrl || "#"} target="_blank" rel="noopener noreferrer">
+                    <a href={selected.codeUrl} target="_blank" rel="noopener noreferrer">
+                      <Github className="h-3.5 w-3.5" /> View Code
+                    </a>
+                  </Button>
+                )}
+                {selected.liveUrl && (
+                  <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
+                    <a href={selected.liveUrl} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="h-3.5 w-3.5" /> View Live
                     </a>
                   </Button>
                 )}
-                {selected.demoUrl !== undefined && (
+                {selected.demoUrl && (
                   <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
-                    <a href={selected.demoUrl || "#"} target="_blank" rel="noopener noreferrer">
+                    <a href={selected.demoUrl} target="_blank" rel="noopener noreferrer">
                       <Play className="h-3.5 w-3.5" /> Watch Demo
                     </a>
                   </Button>
                 )}
-                {selected.reportUrl !== undefined && (
+                {selected.reportUrl && (
                   <Button size="sm" variant="outline" className="gap-1.5 text-xs" asChild>
-                    <a href={selected.reportUrl || "#"} target="_blank" rel="noopener noreferrer">
+                    <a href={selected.reportUrl} target="_blank" rel="noopener noreferrer">
                       <FileText className="h-3.5 w-3.5" /> View Report
                     </a>
                   </Button>

@@ -3,7 +3,7 @@ import { MapPin, Languages, Brain } from "lucide-react";
 import { fadeUp, stagger } from "@/lib/animations";
 
 const facts = [
-  { icon: MapPin, text: "Based in Sunderland, UK (open to remote/hybrid)" },
+  { icon: MapPin, text: "Based in Sunderland, UK (open to relocation)" },
   { icon: Languages, text: "Fluent in English" },
   { icon: Brain, text: "HCIA certified, drone pilot, full-stack dev" },
 ];
@@ -28,7 +28,7 @@ export default function About() {
         <div className="grid md:grid-cols-3 gap-8">
           <motion.div variants={fadeUp} className="md:col-span-2 space-y-4 text-muted-foreground leading-relaxed">
             <p>
-              I'm a versatile IT professional with a passion for using data and technology to solve real-world problems. My journey started in Ghana, where I co-developed enterprise systems for land management, healthcare, and tourism. Now pursuing an MSc in Data Science at the University of Sunderland, I'm ready to bring my unique blend of web development, GIS, and business analysis to new challenges.
+              I'm a versatile IT professional with a passion for using data and technology to solve real-world problems. My journey started in Ghana, where I co-developed enterprise systems for land management, healthcare, and tourism. With an MSc in Data Science (Distinction) from the University of Sunderland, I'm ready to bring my unique blend of web development, GIS, and business analysis to new challenges.
             </p>
             <p>
               I don't just build software — I build solutions that improve efficiency, accuracy, and user experience.

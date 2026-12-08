@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
-import { ArrowDown, MapPin, Camera, ImageIcon } from "lucide-react";
+import { Briefcase, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 
@@ -148,7 +148,7 @@ export default function Hero() {
             >
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-primary text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
-                Available for Projects
+                Open to Full-Time Roles
               </span>
             </motion.div>
 
@@ -158,18 +158,28 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed mb-10 max-w-xl">
-              I’m <strong className="text-foreground font-semibold">Stanley Agyei</strong> — a Data & Systems Analyst and Web Developer building intelligent solutions for modern challenges.
+              I’m <strong className="text-foreground font-semibold">Stanley Agyei</strong> — a Data & Systems Analyst and Web Developer with an <strong className="text-foreground font-semibold">MSc in Data Science (Distinction)</strong>.
             </p>
 
             <div className="flex flex-wrap gap-4">
               <Button size="lg" className="h-14 px-8 bg-primary hover:bg-primary/90 text-primary-foreground gap-3 rounded-full glow-green transition-all hover:scale-105 active:scale-95" asChild>
                 <a href="#journey">
-                  <MapPin className="h-5 w-5" />
-                  <span className="font-semibold">Explore My Journey</span>
+                  <Briefcase className="h-5 w-5" />
+                  <span className="font-semibold">See My Work</span>
                 </a>
               </Button>
               <Button size="lg" variant="outline" className="h-14 px-8 border-border rounded-full hover:bg-muted transition-all hover:scale-105 active:scale-95 text-foreground" asChild>
                 <a href="#contact" className="font-semibold">Get in Touch</a>
+              </Button>
+              <Button size="icon" variant="outline" className="h-14 w-14 border-border rounded-full hover:bg-muted text-foreground" asChild>
+                <a href="https://www.linkedin.com/in/stanley-agyei-4333042ba/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </Button>
+              <Button size="icon" variant="outline" className="h-14 w-14 border-border rounded-full hover:bg-muted text-foreground" asChild>
+                <a href="https://github.com/Stanley5221" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <Github className="h-5 w-5" />
+                </a>
               </Button>
             </div>
           </motion.div>
@@ -227,7 +237,7 @@ export default function Hero() {
                 className="absolute top-12 -right-12 glass-panel px-5 py-3 rounded-2xl shadow-xl border-white/20"
               >
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-primary uppercase font-bold tracking-wider mb-1">Focus</span>
+                  <span className="text-[10px] text-primary uppercase font-bold tracking-wider mb-1">Distinction · 2026</span>
                   <span className="text-sm font-bold text-foreground">MSc Data Science</span>
                 </div>
               </motion.div>

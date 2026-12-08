@@ -7,12 +7,12 @@ const categories = [
   {
     title: "Web Development",
     icon: Code,
-    skills: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "MySQL", "Database Design", "Google Maps API", "KML Processing", "Hosting", "Debugging"],
+    skills: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "React", "React Native", "Node.js", "MySQL", "PostgreSQL", "Database Design", "Google Maps API", "KML Processing", "Google Play Publishing", "Vercel", "Railway", "Hosting", "Debugging"],
   },
   {
     title: "Data & Analytics",
     icon: BarChart3,
-    skills: ["Data Cleaning", "Analysis", "Visualization", "Power BI", "Excel", "SQL", "Research", "Reporting", "Documentation"],
+    skills: ["Python", "Machine Learning", "XGBoost", "LSTM", "SHAP", "Streamlit", "Data Cleaning", "Analysis", "Visualization", "Power BI", "Excel", "SQL", "Research", "Reporting", "Documentation"],
   },
   {
     title: "GIS & Mapping",

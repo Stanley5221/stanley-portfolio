@@ -28,8 +28,10 @@ export default function Contact() {
       toast({ title: "Please enter a valid email", variant: "destructive" });
       return;
     }
-    toast({ title: "Message sent!", description: "Thanks for reaching out. I'll get back to you soon." });
-    setForm({ name: "", email: "", message: "" });
+    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name.trim()}`);
+    const body = encodeURIComponent(`${form.message.trim()}\n\nFrom: ${form.name.trim()} (${form.email.trim()})`);
+    window.location.href = `mailto:stanleyagyei61@gmail.com?subject=${subject}&body=${body}`;
+    toast({ title: "Opening your email app", description: "Press send there to deliver your message." });
   };
 
   return (
@@ -51,7 +53,7 @@ export default function Contact() {
         <div className="grid md:grid-cols-2 gap-10">
           <motion.div variants={stagger} className="space-y-6">
             <motion.p variants={fadeUp} className="text-muted-foreground">
-              I'm always open to new opportunities and interesting projects. Feel free to reach out!
+              I'm looking for a full-time role, and I also build websites for businesses. Feel free to reach out!
             </motion.p>
             <div className="space-y-4">
               {info.map((item) => (
@@ -86,7 +88,7 @@ export default function Contact() {
               <Label htmlFor="message">Message</Label>
               <Textarea id="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Your message..." rows={4} maxLength={1000} className="bg-muted/50 border-border" />
             </div>
-            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground glow-green">Send Message</Button>
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground glow-green">Send by Email</Button>
           </motion.form>
         </div>
       </motion.div>
